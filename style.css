@@ -1,0 +1,281 @@
+:root {
+    --primary-color: #007bff; /* Blue for municipality/government feel */
+    --secondary-color: #28a745; /* Green for success/actions */
+    --danger-color: #dc3545; /* Red for warnings/expiring */
+    --bg-light: #f4f7f6;
+    --text-dark: #333;
+    --sidebar-bg: #2c3e50; /* Darker blue/grey for sidebar */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- Sidebar Styling --- */
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    color: white;
+    padding: 20px 0;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 1.5em;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 30px;
+    color: white;
+}
+
+.nav-menu ul {
+    list-style: none;
+}
+
+.nav-menu li {
+    padding: 15px 20px;
+    cursor: pointer;
+    transition: background-color 0.3s, border-left 0.3s;
+    display: flex;
+    align-items: center;
+}
+
+.nav-menu li i {
+    margin-right: 10px;
+}
+
+.nav-menu li:hover {
+    background-color: #34495e;
+}
+
+.nav-menu li.active {
+    background-color: var(--primary-color);
+    border-left: 5px solid white;
+}
+
+/* --- Main Content Styling --- */
+.main-content {
+    flex-grow: 1;
+    padding: 0 30px 30px 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.user-info i {
+    font-size: 1.5em;
+    color: var(--primary-color);
+}
+
+.content-section {
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    display: none; /* Hidden by default, shown by JS */
+}
+
+.content-section.active {
+    display: block;
+}
+
+h3 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* --- Dashboard Stats Grid --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background-color: #ecf0f1;
+    padding: 20px;
+    border-radius: 5px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card i {
+    font-size: 2em;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.stat-card span {
+    display: block;
+    font-size: 2em;
+    font-weight: bold;
+    color: var(--text-dark);
+}
+
+.expiring-soon {
+    background-color: #fcebeb; /* Light red background for warning */
+    border-left: 5px solid var(--danger-color);
+}
+
+/* --- Forms Styling (New Business/Update) --- */
+.business-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 800px;
+}
+
+.business-form label {
+    font-weight: bold;
+    grid-column: 1 / 3; /* Labels span both columns */
+}
+
+.business-form input, 
+.business-form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-top: 5px;
+    grid-column: 1 / 3; /* Inputs span both columns */
+}
+
+.business-form button {
+    grid-column: 1 / 3;
+    margin-top: 10px;
+}
+
+/* --- Buttons --- */
+.btn-primary, .btn-secondary {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+/* --- Table Styling --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table thead th {
+    background-color: #e9ecef;
+    padding: 10px;
+    text-align: left;
+    border-bottom: 2px solid #ddd;
+}
+
+table tbody td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+/* --- Categories Management --- */
+.category-manager {
+    max-width: 600px;
+}
+
+#category-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+#category-list li {
+    background-color: #f9f9f9;
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    border-left: 5px solid var(--secondary-color);
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.delete-icon {
+    color: var(--danger-color);
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.add-category {
+    display: flex;
+    gap: 10px;
+}
+
+.add-category input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.placeholder-text {
+    color: #6c757d;
+    font-style: italic;
+    padding: 15px;
+    border: 1px dashed #ccc;
+    border-radius: 4px;
+    margin-top: 20px;
+}
+
+/* Expiring Licenses Filters */
+.filter-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+.filter-controls label {
+    font-weight: bold;
+}
+.filter-controls select {
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}

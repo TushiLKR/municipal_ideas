@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Municipality Business Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-city"></i> MUN Admin
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li class="active" onclick="showSection('dashboard')"><i class="fas fa-home"></i> Dashboard</li>
+                    <li onclick="showSection('new-business')"><i class="fas fa-plus-circle"></i> Register New Business</li>
+                    <li onclick="showSection('update-license')"><i class="fas fa-edit"></i> Update License</li>
+                    <li onclick="showSection('expiring-licenses')"><i class="fas fa-calendar-times"></i> Expiring Soon</li>
+                    <li onclick="showSection('categories')"><i class="fas fa-tags"></i> Business Categories</li>
+                    <li onclick="showSection('reports')"><i class="fas fa-chart-line"></i> Reports</li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <h2>Welcome, Admin User</h2>
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </header>
+
+            <section id="dashboard" class="content-section active">
+                <h3>Dashboard Overview</h3>
+                <div class="stats-grid">
+                    <div class="stat-card total-businesses">
+                        <i class="fas fa-building"></i>
+                        <p>Total Businesses</p>
+                        <span id="total-businesses-count">452</span>
+                    </div>
+                    <div class="stat-card pending-applications">
+                        <i class="fas fa-hourglass-half"></i>
+                        <p>Pending Applications</p>
+                        <span id="pending-applications-count">15</span>
+                    </div>
+                    <div class="stat-card expiring-soon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>Licenses Expiring (30 days)</p>
+                        <span id="expiring-soon-count">28</span>
+                    </div>
+                    <div class="stat-card new-registrations">
+                        <i class="fas fa-handshake"></i>
+                        <p>New this Month</p>
+                        <span id="new-registrations-count">12</span>
+                    </div>
+                </div>
+
+                <h4>Licenses Expiring Soon (Quick View)</h4>
+                <div class="expiring-list">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Business Name</th>
+                                <th>License ID</th>
+                                <th>Expiry Date</th>
+                                <th>Days Left</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>The Local Cafe</td><td>LC-4001</td><td>2025-11-20</td><td>38</td></tr>
+                            <tr><td>City Grocers</td><td>CG-2193</td><td>2025-11-05</td><td>23</td></tr>
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="new-business" class="content-section">
+                <h3>Register New Business Establishment</h3>
+                <form class="business-form">
+                    <label for="name">Business Name:</label>
+                    <input type="text" id="name" required>
+
+                    <label for="owner">Owner/Contact Person:</label>
+                    <input type="text" id="owner" required>
+                    
+                    <label for="category">Business Category:</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="retail">Retail</option>
+                        <option value="hospitality">Hospitality</option>
+                        <option value="manufacturing">Manufacturing</option>
+                        </select>
+
+                    <label for="reg-date">Registration Date:</label>
+                    <input type="date" id="reg-date" required>
+                    
+                    <label for="expiry-date">License Expiry Date:</label>
+                    <input type="date" id="expiry-date" required>
+
+                    <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Register Business</button>
+                </form>
+            </section>
+
+            <section id="update-license" class="content-section">
+                <h3>Update License Details</h3>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search by License ID or Business Name">
+                    <button class="btn-secondary"><i class="fas fa-search"></i> Search</button>
+                </div>
+                <p class="placeholder-text">Search for a business license to view and update its details, including license expiry date, contact info, and category.</p>
+            </section>
+
+            <section id="expiring-licenses" class="content-section">
+                <h3>Licenses Expiring Soon</h3>
+                <p>This section lists all businesses whose licenses are due to expire in the next **90 days**. Use the filters below to refine the list.</p>
+                <div class="filter-controls">
+                    <label for="filter-days">Filter by Days:</label>
+                    <select id="filter-days">
+                        <option value="30">30 Days</option>
+                        <option value="60">60 Days</option>
+                        <option value="90" selected>90 Days</option>
+                    </select>
+                    <label for="filter-category">Filter by Category:</label>
+                    <select id="filter-category">
+                        <option value="all">All Categories</option>
+                        </select>
+                </div>
+                </section>
+            
+            <section id="categories" class="content-section">
+                <h3>Business Categories Management</h3>
+                <div class="category-manager">
+                    <h4>Existing Categories</h4>
+                    <ul id="category-list">
+                        <li>Retail <i class="fas fa-trash-alt delete-icon"></i></li>
+                        <li>Hospitality (Hotels & Restaurants) <i class="fas fa-trash-alt delete-icon"></i></li>
+                        <li>Manufacturing <i class="fas fa-trash-alt delete-icon"></i></li>
+                        <li>Services <i class="fas fa-trash-alt delete-icon"></i></li>
+                    </ul>
+                    
+                    <h4>Add New Category</h4>
+                    <div class="add-category">
+                        <input type="text" id="new-category-name" placeholder="Enter new category name">
+                        <button class="btn-primary" onclick="addCategory()"><i class="fas fa-plus"></i> Add Category</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="reports" class="content-section">
+                <h3>Reports & Analytics</h3>
+                <p>Generate reports on: Total Active Licenses, Licenses by Category, Monthly Registrations, etc.</p>
+                </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
